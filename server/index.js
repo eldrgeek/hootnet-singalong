@@ -10,8 +10,12 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const LIVEKIT_URL    = process.env.LIVEKIT_URL    || 'ws://localhost:7880';
 const LIVEKIT_WS_URL = process.env.LIVEKIT_WS_URL || 'wss://vpsmikewolf.duckdns.org';
-const API_KEY        = process.env.LIVEKIT_API_KEY    || 'q8Hl5dKhf1Bg4j4h';
-const API_SECRET     = process.env.LIVEKIT_API_SECRET || 'AFBcuVt7gG9rM75SE1HjETZxaPFhawaokOCWhp82lrgOdLhw';
+const API_KEY        = process.env.LIVEKIT_API_KEY;
+const API_SECRET     = process.env.LIVEKIT_API_SECRET;
+if (!API_KEY || !API_SECRET) {
+  console.error('LiveKit credentials missing: set LIVEKIT_API_KEY and LIVEKIT_API_SECRET (see .env.example)');
+  process.exit(1);
+}
 const PORT           = process.env.PORT || 4000;
 
 // ── Database ──────────────────────────────────────────────────────────────────
